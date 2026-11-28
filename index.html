@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>MicroMotion UI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main>
+
+        <!-- Header Section -->
+        <header>
+            <div>
+                <small>INTERACTION DESIGN / 01</small>
+
+                <h1>MicroMotion<span>.</span></h1>
+
+                <p>Small interactions. Better experiences.</p>
+            </div>
+
+            <button id="theme" aria-pressed="false">
+                Light mode
+            </button>
+        </header>
+
+        <!-- Main Grid Section -->
+        <section class="grid">
+
+            <!-- Toast Notifications -->
+            <article>
+                <small>01 / FEEDBACK</small>
+
+                <h2>Toast notifications</h2>
+
+                <p>Instant feedback with smooth entrance and exit.</p>
+
+                <div class="actions" id="notifications">
+
+                    <button data-type="success">
+                        Success
+                    </button>
+
+                    <button data-type="error">
+                        Error
+                    </button>
+
+                    <button data-type="warning">
+                        Warning
+                    </button>
+
+                    <button data-type="info">
+                        Information
+                    </button>
+
+                </div>
+            </article>
+
+            <!-- Loading Transitions -->
+            <article>
+                <small>02 / LOADING</small>
+
+                <h2>Loading transitions</h2>
+
+                <div class="preview" id="preview">
+
+                    <div class="spinner" hidden></div>
+
+                    <div class="skeleton" hidden>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </div>
+
+                    <span id="status" role="status">
+                        Ready to load
+                    </span>
+
+                </div>
+
+                <progress id="progress" max="100" value="0"></progress>
+
+                <div class="actions">
+
+                    <button id="load">
+                        Start loading
+                    </button>
+
+                </div>
+            </article>
+
+            <!-- Micro-interactions -->
+            <article>
+                <small>03 / DETAILS</small>
+
+                <h2>Micro-interactions</h2>
+
+                <p>Try these tactile, responsive controls.</p>
+
+                <div class="actions">
+
+                    <button id="like" aria-pressed="false">
+                        ♡ Like
+                    </button>
+
+                    <button id="copy">
+                        Copy text
+                    </button>
+
+                    <button id="ripple">
+                        Ripple effect
+                    </button>
+
+                </div>
+
+                <label class="toggle">
+
+                    <input type="checkbox" id="toggle">
+
+                    <span></span>
+
+                    Enable notifications
+
+                </label>
+            </article>
+
+            <!-- Interactive Surfaces -->
+            <article>
+                <small>04 / MOTION</small>
+
+                <h2>Interactive surfaces</h2>
+
+                <div class="mini">
+
+                    <strong>Hover over this card</strong>
+
+                    <p>Subtle elevation and glowing borders.</p>
+
+                </div>
+
+                <button id="open">
+                    Open animated modal
+                </button>
+
+            </article>
+
+        </section>
+
+        <!-- Footer Section -->
+        <footer>
+            MicroMotion UI · Built with HTML, CSS & JavaScript
+        </footer>
+
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div
+        id="toasts"
+        aria-live="polite"
+        aria-atomic="false">
+    </div>
+
+    <!-- Animated Modal -->
+    <dialog id="modal">
+
+        <h2>A little motion.</h2>
+
+        <p>
+            Thoughtful transitions make interfaces feel more natural.
+        </p>
+
+        <button id="close">
+            Close modal
+        </button>
+
+    </dialog>
+
+</body>
+
+</html>

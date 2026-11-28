@@ -1,0 +1,609 @@
+
+/* ==============================
+   Global Styling
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   Dark Theme Variables
+================================= */
+
+body {
+    --bg: #0b1020;
+    --panel: #151d30;
+    --ink: #edf2ff;
+    --muted: #a7b4cc;
+    --line: #34415c;
+    --accent: #a5b4fc;
+    --button: #26334e;
+
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px system-ui, sans-serif;
+    min-height: 100vh;
+
+    transition: background .3s, color .3s;
+}
+
+
+/* ==============================
+   Light Theme Variables
+================================= */
+
+body.light {
+    --bg: #edf1fa;
+    --panel: #fff;
+    --ink: #17213a;
+    --muted: #52617a;
+    --line: #cbd5e5;
+    --accent: #5146ba;
+    --button: #e1e7f7;
+}
+
+
+/* ==============================
+   Main Container
+================================= */
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 48px 24px;
+}
+
+
+/* ==============================
+   Header Section
+================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 60px);
+    letter-spacing: -3px;
+    margin: 8px 0;
+}
+
+h1 span,
+small {
+    color: var(--accent);
+}
+
+small {
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+p,
+footer {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+
+/* ==============================
+   Grid Layout
+================================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* ==============================
+   Article Cards
+================================= */
+
+article {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px;
+
+    transition: background .3s, border .3s;
+    animation: enter .5s both;
+}
+
+
+/* Card Animation Delays */
+
+article:nth-child(2) {
+    animation-delay: .08s;
+}
+
+article:nth-child(3) {
+    animation-delay: .16s;
+}
+
+article:nth-child(4) {
+    animation-delay: .24s;
+}
+
+
+/* ==============================
+   Action Buttons Container
+================================= */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+
+/* ==============================
+   Button Styling
+================================= */
+
+button {
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    background: var(--button);
+    color: var(--ink);
+
+    padding: 12px 16px;
+
+    font: inherit;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform .18s,
+        background .2s,
+        border-color .2s;
+}
+
+
+/* Button Hover Effect */
+
+button:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+
+/* Button Click Effect */
+
+button:active {
+    transform: scale(.96);
+}
+
+
+/* Keyboard Focus Effect */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* Disabled Button */
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+
+/* ==============================
+   Loading Preview
+================================= */
+
+.preview {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+/* ==============================
+   Loading Spinner
+================================= */
+
+.spinner {
+    width: 28px;
+    height: 28px;
+
+    border: 3px solid var(--line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+
+    animation: spin .7s linear infinite;
+}
+
+
+/* ==============================
+   Skeleton Loading Animation
+================================= */
+
+.skeleton {
+    flex: 1;
+}
+
+.skeleton i {
+    display: block;
+
+    height: 9px;
+    margin: 8px 0;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        90deg,
+        var(--line),
+        var(--button),
+        var(--line)
+    );
+
+    background-size: 200% 100%;
+
+    animation: shimmer 1s infinite;
+}
+
+.skeleton i:last-child {
+    width: 60%;
+}
+
+
+/* ==============================
+   Progress Bar
+================================= */
+
+progress {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+
+/* ==============================
+   Toggle Switch
+================================= */
+
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    cursor: pointer;
+    margin-top: 22px;
+}
+
+.toggle input {
+    appearance: none;
+
+    width: 46px;
+    height: 26px;
+
+    background: var(--line);
+    border-radius: 20px;
+
+    position: relative;
+    cursor: pointer;
+
+    transition: background .2s;
+}
+
+
+/* Toggle Switch Circle */
+
+.toggle input:before {
+    content: '';
+
+    position: absolute;
+
+    width: 18px;
+    height: 18px;
+
+    left: 4px;
+    top: 4px;
+
+    border-radius: 50%;
+    background: white;
+
+    transition: transform .25s;
+}
+
+
+/* Toggle Checked State */
+
+.toggle input:checked {
+    background: #6155cf;
+}
+
+.toggle input:checked:before {
+    transform: translateX(20px);
+}
+
+
+/* ==============================
+   Interactive Mini Card
+================================= */
+
+.mini {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    padding: 16px;
+    margin: 16px 0;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border .25s;
+}
+
+
+/* Mini Card Hover Effect */
+
+.mini:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--accent);
+
+    box-shadow: 0 12px 24px #0002;
+}
+
+.mini p {
+    margin-bottom: 0;
+}
+
+
+/* ==============================
+   Toast Notification Container
+================================= */
+
+#toasts {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    width: min(340px, calc(100% - 40px));
+
+    display: grid;
+    gap: 10px;
+
+    z-index: 5;
+}
+
+
+/* ==============================
+   Toast Notification Panel
+================================= */
+
+.toast {
+    background: var(--panel);
+    color: var(--ink);
+
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--tone);
+    border-radius: 12px;
+
+    padding: 14px;
+
+    box-shadow: 0 8px 24px #0003;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    animation: toastIn .3s both;
+}
+
+
+/* Toast Close Button */
+
+.toast button {
+    padding: 4px 10px;
+}
+
+
+/* Toast Exit Animation */
+
+.toast.out {
+    animation: toastOut .25s both;
+}
+
+
+/* ==============================
+   Button Ripple Effect
+================================= */
+
+.ripple {
+    position: absolute;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+    background: currentColor;
+
+    opacity: .3;
+    pointer-events: none;
+
+    transform: translate(-50%, -50%);
+
+    animation: ripple .6s forwards;
+}
+
+
+/* ==============================
+   Animated Modal
+================================= */
+
+dialog {
+    background: var(--panel);
+    color: var(--ink);
+
+    border: 1px solid var(--line);
+    border-radius: 20px;
+
+    padding: 30px;
+
+    max-width: min(440px, 90vw);
+}
+
+
+/* Modal Opening Animation */
+
+dialog[open] {
+    animation: enter .25s both;
+}
+
+
+/* Modal Background Blur */
+
+dialog::backdrop {
+    background: #0009;
+    backdrop-filter: blur(4px);
+}
+
+
+/* ==============================
+   Footer Section
+================================= */
+
+footer {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   Keyframe Animations
+================================= */
+
+
+/* Fade-in Entrance Animation */
+
+@keyframes enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Spinner Rotation Animation */
+
+@keyframes spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Skeleton Shimmer Animation */
+
+@keyframes shimmer {
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+
+/* Toast Entrance Animation */
+
+@keyframes toastIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+
+/* Toast Exit Animation */
+
+@keyframes toastOut {
+
+    to {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+
+/* Ripple Expansion Animation */
+
+@keyframes ripple {
+
+    to {
+        transform: translate(-50%, -50%) scale(20);
+        opacity: 0;
+    }
+}
+
+
+/* ==============================
+   Responsive Design
+================================= */
+
+@media (max-width: 650px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 24px 16px;
+    }
+
+    header {
+        align-items: flex-start;
+    }
+
+    header button {
+        font-size: 12px;
+    }
+}
+
+
+/* ==============================
+   Reduced Motion Accessibility
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
